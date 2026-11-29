@@ -118,9 +118,8 @@ function updateTimer() {
     } else if (state === "interval") {
         timer.textContent = "Interval " + timeText;
         timer.classList.remove("blink");
-
     } else {
-        timer.textContent = "00";
+        timer.textContent = "";
         timer.classList.remove("blink");
     }
 }
