@@ -18,7 +18,6 @@ const STORAGE_KEY = "gift-timer-session";
 // ========================================
 
 const timer = document.getElementById("timer");
-const meter = document.getElementById("meter");
 
 // ========================================
 // State
@@ -65,61 +64,12 @@ function loadState() {
 
         state = saved.state;
         queue = saved.queue;
+        endTime = saved.endTime;
         acceptedSets = saved.acceptedSets;
         completedSets = saved.completedSets;
-        endTime = saved.endTime;
 
     } catch (error) {
         console.error("Load failed:", error);
-    }
-}
-
-// ========================================
-// Meter
-// ========================================
-
-function createMeter() {
-    for (let i = 0; i < MAX_SETS; i++) {
-        const segment = document.createElement("div");
-        segment.className = "meter-segment";
-
-        meter.appendChild(segment);
-    }
-}
-
-
-function updateMeter() {
-    const segments = meter.children;
-
-    for (let i = 0; i < MAX_SETS; i++) {
-        const segment = segments[i];
-
-        segment.className = "meter-segment";
-
-        if (i < completedSets) {
-            segment.classList.add("completed");
-
-        } else if (
-            i === completedSets &&
-            state !== "idle" &&
-            i < acceptedSets
-        ) {
-            segment.classList.add("current");
-
-        } else if (i < acceptedSets) {
-            segment.classList.add("pending");
-
-        } else {
-            segment.classList.add("empty");
-
-            if (i === acceptedSets) {
-                segment.classList.add("empty-start");
-            }
-
-            if (i === MAX_SETS - 1) {
-                segment.classList.add("empty-end");
-            }
-        }
     }
 }
 
@@ -145,8 +95,6 @@ function updateTimer() {
             endTime = 0;
             saveState();
         }
-
-        updateMeter();
     }
 
     now = Date.now();
@@ -175,21 +123,6 @@ function updateTimer() {
         timer.textContent = "00:00";
         timer.classList.remove("blink");
     }
-
-}
-
-// ========================================
-// Set Display
-// ========================================
-
-function updateSets() {
-    const remainingSets =
-        acceptedSets - completedSets;
-
-    sets.textContent =
-        remainingSets > 0
-            ? remainingSets + " Set"
-            : "";
 }
 
 // ========================================
@@ -206,6 +139,8 @@ function startActive() {
     state = "active";
     endTime = Date.now() + ACTIVE_SECONDS * 1000;
 
+    console.log("Dash started");
+
     saveState();
 }
 
@@ -215,9 +150,9 @@ function startActive() {
 
 function startInterval() {
     state = "interval";
+    endTime = Date.now() + INTERVAL_SECONDS * 1000;
 
-    endTime =
-        Date.now() + INTERVAL_SECONDS * 1000;
+    console.log("Interval started");
 
     saveState();
 }
@@ -238,10 +173,7 @@ function addCoins(coins) {
         MAX_SETS - acceptedSets
     );
 
-    const accepted = Math.min(
-        coins,
-        available
-    );
+    const accepted = Math.min(coins, available);
 
     acceptedSets += accepted;
     queue += accepted;
@@ -249,6 +181,8 @@ function addCoins(coins) {
     console.log("Received:", coins);
     console.log("Accepted:", accepted);
     console.log("Total:", acceptedSets);
+    console.log("Completed:", completedSets);
+    console.log("Queue:", queue);
     console.log("Discarded:", coins - accepted);
 
     if (state === "idle" && queue > 0) {
@@ -256,7 +190,6 @@ function addCoins(coins) {
     }
 
     saveState();
-    updateMeter();
     updateTimer();
 }
 
@@ -333,7 +266,6 @@ function resetSession() {
     completedSets = 0;
 
     saveState();
-    updateMeter();
     updateTimer();
 }
 
@@ -386,10 +318,8 @@ if (TEST_MODE) {
 // Initialize
 // ========================================
 
-createMeter();
 loadState();
 
-updateMeter();
 updateTimer();
 
 setInterval(updateTimer, 100);

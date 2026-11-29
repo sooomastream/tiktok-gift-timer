@@ -18,11 +18,11 @@ body {
 
 #timer {
     font-family: "Lobster", cursive;
-    font-size: 100px;
+    font-size: 20px;
     font-weight: 400;
     color: #000000;
 
-    -webkit-text-stroke: 8.0px #ffc839;
+    -webkit-text-stroke: 5px #FFC839;
     paint-order: stroke fill;
 
     line-height: 1;
@@ -30,85 +30,18 @@ body {
     text-shadow: none;
 }
 
-/* Timer layout */
+/* Dash animation */
 
-#timer-container {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 5px;
+@keyframes blink {
+    0%, 100% {
+        opacity: 1;
+    }
+
+    50% {
+        opacity: 0;
+    }
 }
 
-#sets {
-    font-family: "Lobster", cursive;
-    font-size: 100px;
-    font-weight: 400;
-    color: #000000;
-
-    -webkit-text-stroke: 8.0px #ffc839;
-    paint-order: stroke fill;
-
-    line-height: 1;
-    white-space: nowrap;
-    text-shadow: none;
-}
-
-#sets:empty {
-    display: none;
-}
-
-/* ========================================
-   Set Meter
-   ======================================== */
-
-#meter {
-    display: grid;
-    grid-template-columns: repeat(30, minmax(0, 1fr));
-    gap: 0;
-
-    width: 300px;
-    max-width: 95vw;
-    margin-top: 3px;
-
-    border-radius: 999px;
-    overflow: hidden;
-    outline: 2px solid #FFC839;
-    outline-offset: -2px;
-}
-
-.meter-segment {
-    height: 30px;
-    box-sizing: border-box;
-    background: #FFFFFF;
-    border: 5px solid #FFC839;
-}
-
-.meter-segment.empty {
-    border-left: none;
-    border-right: none;
-}
-
-.meter-segment.empty-start {
-    border-left: 5px solid #FFC839;
-}
-
-.meter-segment.empty-end {
-    border-right: 5px solid #FFC839;
-}
-
-.meter-segment.pending {
-    background: #FFC839;
-    margin-right: 0px;
-}
-
-.meter-segment.current {
-    background: #FFC839;
-    margin-right: 0px;
+#timer.blink {
     animation: blink 1s step-end infinite;
-}
-
-.meter-segment.completed {
-    background: #000000;
-    border-color: #FFC839;
-    margin-right: 0px;
 }
