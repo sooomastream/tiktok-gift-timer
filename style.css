@@ -65,16 +65,16 @@ body {
     display: grid;
     grid-template-columns: repeat(30, minmax(0, 1fr));
     gap: 0;
-    width: 180px;
+    width: 300px;
     max-width: 95vw;
     margin-top: 3px;
 }
 
 .meter-segment {
-    height: 15px;
+    height: 30px;
     box-sizing: border-box;
     background: #000000;
-    border: 2px solid #FFC839;
+    border: 3px solid #FFC839;
 }
 
 .meter-segment.empty {
@@ -83,26 +83,26 @@ body {
 }
 
 .meter-segment.empty-start {
-    border-left: 2px solid #FFC839;
+    border-left: 3px solid #FFC839;
 }
 
 .meter-segment.empty-end {
-    border-right: 2px solid #FFC839;
+    border-right: 3px solid #FFC839;
 }
 
 .meter-segment.pending {
     background: #FFC839;
-    margin-right: 5px;
+    margin-right: 0px;
 }
 
 .meter-segment.current {
     background: #FFC839;
-    margin-right: 5px;
+    margin-right: 0px;
     animation: blink 1s step-end infinite;
 }
 
 .meter-segment.completed {
     background: #888888;
     border-color: #FFC839;
-    margin-right: 5px;
+    margin-right: 0px;
 }
