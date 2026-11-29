@@ -4,6 +4,7 @@
 // ========================================
 
 const SECONDS_PER_COIN = 10;
+const MAX_SECONDS = 30 * 60;
 const WEBSOCKET_URL = "ws://localhost:21213/";
 const TEST_MODE = false;
 
@@ -30,8 +31,12 @@ function updateTimer() {
 }
 
 function addTime(seconds) {
-    endTime = Math.max(endTime, Date.now())
-        + seconds * 1000;
+    const now = Date.now();
+
+    endTime = Math.min(
+        Math.max(endTime, now) + seconds * 1000,
+        now + MAX_SECONDS * 1000
+    );
 
     updateTimer();
 }
