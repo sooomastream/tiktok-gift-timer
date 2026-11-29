@@ -30,24 +30,6 @@ body {
     text-shadow: none;
 }
 
-
-/* Interval animation */
-
-@keyframes blink {
-    0%, 100% {
-        opacity: 1;
-    }
-
-    50% {
-        opacity: 0;
-    }
-}
-
-#timer.blink {
-    animation: blink 1s step-end infinite;
-}
-
-
 /* Timer layout */
 
 #timer-container {
@@ -59,11 +41,11 @@ body {
 
 #sets {
     font-family: "Lobster", cursive;
-    font-size: 20px;
+    font-size: 100px;
     font-weight: 400;
     color: #000000;
 
-    -webkit-text-stroke: 2.5px #fff839;
+    -webkit-text-stroke: 8.0px #ffc839;
     paint-order: stroke fill;
 
     line-height: 1;
