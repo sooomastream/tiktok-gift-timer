@@ -3,7 +3,7 @@
 // Settings
 // ========================================
 
-const SECONDS_PER_COIN = 60;
+const SECONDS_PER_COIN = 10;
 const WEBSOCKET_URL = "ws://localhost:21213/";
 const TEST_MODE = false;
 
