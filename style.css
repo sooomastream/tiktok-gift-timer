@@ -74,7 +74,7 @@ body {
     height: 30px;
     box-sizing: border-box;
     background: #FFFFFF;
-    border: 3px solid #FFC839;
+    border: 5px solid #FFC839;
 }
 
 .meter-segment.empty {
@@ -83,11 +83,11 @@ body {
 }
 
 .meter-segment.empty-start {
-    border-left: 3px solid #FFC839;
+    border-left: 5px solid #FFC839;
 }
 
 .meter-segment.empty-end {
-    border-right: 3px solid #FFC839;
+    border-right: 5px solid #FFC839;
 }
 
 .meter-segment.pending {
