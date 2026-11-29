@@ -65,22 +65,17 @@ body {
     display: grid;
     grid-template-columns: repeat(30, minmax(0, 1fr));
     gap: 0;
-
-    width: 200px;
+    width: 180px;
     max-width: 95vw;
     margin-top: 3px;
 }
 
-/* Common */
-
 .meter-segment {
-    height: 12px;
+    height: 15px;
     box-sizing: border-box;
     background: #000000;
-    border: 1px solid #fff839;
+    border: 2px solid #FFC839;
 }
-
-/* Empty */
 
 .meter-segment.empty {
     border-left: none;
@@ -88,32 +83,26 @@ body {
 }
 
 .meter-segment.empty-start {
-    border-left: 1px solid #fff839;
+    border-left: 2px solid #FFC839;
 }
 
 .meter-segment.empty-end {
-    border-right: 1px solid #fff839;
+    border-right: 2px solid #FFC839;
 }
-
-/* Reserved */
 
 .meter-segment.pending {
-    background: #fff839;
-    margin-right: 2px;
+    background: #FFC839;
+    margin-right: 5px;
 }
 
-/* Current */
-
 .meter-segment.current {
-    background: #fff839;
-    margin-right: 2px;
+    background: #FFC839;
+    margin-right: 5px;
     animation: blink 1s step-end infinite;
 }
 
-/* Completed */
-
 .meter-segment.completed {
     background: #888888;
-    border-color: #888888;
-    margin-right: 2px;
+    border-color: #FFC839;
+    margin-right: 5px;
 }
