@@ -112,7 +112,7 @@ function updateTimer() {
         String(seconds).padStart(2, "0");
 
     if (state === "active") {
-        timer.textContent = "Dash " + timeText;
+        timer.textContent = "Full Speed " + timeText;
         timer.classList.add("blink");
 
     } else if (state === "interval") {
@@ -120,7 +120,7 @@ function updateTimer() {
         timer.classList.remove("blink");
 
     } else {
-        timer.textContent = "00:00";
+        timer.textContent = "00";
         timer.classList.remove("blink");
     }
 }
