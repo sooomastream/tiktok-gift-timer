@@ -102,7 +102,7 @@ body {
 }
 
 .meter-segment.completed {
-    background: #FFC839;
+    background: #000000;
     border-color: #FFC839;
     margin-right: 0px;
 }
