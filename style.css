@@ -65,9 +65,15 @@ body {
     display: grid;
     grid-template-columns: repeat(30, minmax(0, 1fr));
     gap: 0;
+
     width: 300px;
     max-width: 95vw;
     margin-top: 3px;
+
+    border-radius: 999px;
+    overflow: hidden;
+    outline: 2px solid #FFC839;
+    outline-offset: -2px;
 }
 
 .meter-segment {
