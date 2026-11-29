@@ -16,6 +16,36 @@ body {
     align-items: flex-start;
 }
 
+
+
+/* Timer layout */
+
+#timer-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+}
+
+#sets {
+    font-family: "Lobster", cursive;
+    font-size: 20px;
+    font-weight: 400;
+    color: #000000;
+
+    -webkit-text-stroke: 2.5px #fff839;
+    paint-order: stroke fill;
+
+    line-height: 1;
+    white-space: nowrap;
+    text-shadow: none;
+}
+
+#sets:empty {
+    display: none;
+}
+
+/* 
 #timer {
     font-family: "Lobster", cursive;
     font-size: 100px;
@@ -29,3 +59,20 @@ body {
     white-space: nowrap;
     text-shadow: none;
 }
+
+@keyframes blink {
+    0%, 100% {
+        opacity: 1;
+    }
+
+    50% {
+        opacity: 0;
+    }
+}
+
+#timer.blink {
+    animation: blink 1s step-end infinite;
+}
+
+ */
+
