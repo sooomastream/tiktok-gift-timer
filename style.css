@@ -16,6 +16,36 @@ body {
     align-items: flex-start;
 }
 
+#timer {
+    font-family: "Lobster", cursive;
+    font-size: 100px;
+    font-weight: 400;
+    color: #000000;
+
+    -webkit-text-stroke: 8.0px #ffc839;
+    paint-order: stroke fill;
+
+    line-height: 1;
+    white-space: nowrap;
+    text-shadow: none;
+}
+
+
+/* Interval animation */
+
+@keyframes blink {
+    0%, 100% {
+        opacity: 1;
+    }
+
+    50% {
+        opacity: 0;
+    }
+}
+
+#timer.blink {
+    animation: blink 1s step-end infinite;
+}
 
 
 /* Timer layout */
@@ -44,35 +74,4 @@ body {
 #sets:empty {
     display: none;
 }
-
-/* 
-#timer {
-    font-family: "Lobster", cursive;
-    font-size: 100px;
-    font-weight: 400;
-    color: #000000;
-
-    -webkit-text-stroke: 8.0px #ffc839;
-    paint-order: stroke fill;
-
-    line-height: 1;
-    white-space: nowrap;
-    text-shadow: none;
-}
-
-@keyframes blink {
-    0%, 100% {
-        opacity: 1;
-    }
-
-    50% {
-        opacity: 0;
-    }
-}
-
-#timer.blink {
-    animation: blink 1s step-end infinite;
-}
-
- */
 
